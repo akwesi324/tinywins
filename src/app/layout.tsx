@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   authors: [{ name: "MaskedOps" }],
   creator: "MaskedOps",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
-  appleWebApp: { capable: true, title: "TinyWins", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "TinyWins", statusBarStyle: "black" },
 };
 
-export const viewport: Viewport = { themeColor: "#3b82f6", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0a1a3f", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body className={`${manrope.className} antialiased`}>{children}</body>
     </html>
   );

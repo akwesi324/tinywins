@@ -1,35 +1,37 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-  }
+/* Deep blue interface: the app always uses its dark styles, and the neutral "slate" scale is
+   re-tinted to navy so every surface, border and muted label sits in the same deep blue family. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-slate-50: #eef3ff;
+  --color-slate-100: #dde7fb;
+  --color-slate-200: #c3d3f2;
+  --color-slate-300: #a3bae6;
+  --color-slate-400: #849ed6;
+  --color-slate-500: #5d79b5;
+  --color-slate-600: #3f5993;
+  --color-slate-700: #2c4479;
+  --color-slate-800: #1d3365;
+  --color-slate-900: #122653;
+  --color-slate-950: #0a1838;
 }
 
-/* a quiet wash of cool gradients behind everything */
+:root {
+  color-scheme: dark;
+}
+
+/* a deep blue base with a quiet wash of cool light behind everything */
 body {
   min-height: 100vh;
   background:
-    radial-gradient(60rem 30rem at 0% -10%, rgb(99 102 241 / 0.12), transparent 60%),
+    radial-gradient(60rem 30rem at 0% -10%, rgb(59 130 246 / 0.22), transparent 60%),
     radial-gradient(50rem 30rem at 100% 0%, rgb(34 211 238 / 0.12), transparent 60%),
-    radial-gradient(60rem 40rem at 50% 110%, rgb(59 130 246 / 0.10), transparent 60%),
-    #f6f8fc;
+    radial-gradient(60rem 40rem at 50% 110%, rgb(37 99 235 / 0.20), transparent 60%),
+    #0a1a3f;
   background-attachment: fixed;
-  color: #0f172a;
-}
-@media (prefers-color-scheme: dark) {
-  body {
-    background:
-      radial-gradient(60rem 30rem at 0% -10%, rgb(99 102 241 / 0.18), transparent 60%),
-      radial-gradient(50rem 30rem at 100% 0%, rgb(34 211 238 / 0.12), transparent 60%),
-      radial-gradient(60rem 40rem at 50% 110%, rgb(59 130 246 / 0.14), transparent 60%),
-      #090c14;
-    background-attachment: fixed;
-    color: #e2e8f0;
-  }
+  color: #e6edff;
 }
 
 @keyframes pop {
