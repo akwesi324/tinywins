@@ -52,4 +52,4 @@ A colourful day planner for ADHD brains. Plan up to **5 tasks a day**, get **rem
 
 ---
 
-&copy; MaskedOps 2026
+<img src="public/black-ninja.svg" alt="" width="44" align="middle"> &copy; MaskedOps 2026
