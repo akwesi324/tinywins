@@ -1,0 +1,8 @@
+/* The hill: everything in TinyWins is one small thing at a time, so there is one thing here. */
+.hill { position: relative; width: 100vw; left: 50%; translate: -50% 0; height: min(660px, 74svh); margin-block: -24px 40px; overflow: hidden; border-radius: 0 0 44px 44px; background: linear-gradient(#8f7cf0, #c3a4f7 52%, #ffc9d8); }
+.hill .word { position: absolute; inset: 15% 0 auto; text-align: center; font: 800 min(46vw, 56svh)/0.72 var(--font-word), sans-serif; letter-spacing: -0.05em; color: #fff3fb; }
+.hill .thing { position: absolute; left: 50%; bottom: 7%; width: min(62svh, 88vw, 540px); aspect-ratio: 1; translate: -50% 0; z-index: 1; }
+.hill::before, .hill::after { content: ""; position: absolute; border-radius: 50%; }
+.hill::before { left: -12%; bottom: -46%; width: 74%; height: 74%; background: #5b8df0; }
+.hill::after { right: -14%; bottom: -52%; width: 100%; height: 82%; background: #3f6fe0; }
+.hill p.say { position: absolute; z-index: 2; left: 0; right: 0; bottom: 22px; text-align: center; font: 700 20px var(--font-word), sans-serif; color: #fff; }
