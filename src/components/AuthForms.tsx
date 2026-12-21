@@ -41,6 +41,7 @@ export function RegisterForm() {
   return (
     <form action={action} className="space-y-4">
       <input type="hidden" name="timezone" value={tz} />
+      <label className={label}><span className={span}>Invitation code</span><input name="code" required autoComplete="off" spellCheck={false} className={input} /></label>
       <label className={label}><span className={span}>What should we call you?</span><input name="display_name" required maxLength={60} autoComplete="given-name" className={input} /></label>
       <label className={label}><span className={span}>Email</span><input type="email" name="email" required autoComplete="email" className={input} /></label>
       <label className={label}><span className={span}>Password (at least 8 characters)</span><input type="password" name="password" required minLength={8} maxLength={72} autoComplete="new-password" className={input} /></label>

@@ -61,8 +61,8 @@ export default function WelcomeTour() {
                     </a>
                   )}
                   {last ? (
-                    <Link href="/register" className={`${btn.primary} flex-1 py-3.5`}>
-                      Get started <IconArrowRight />
+                    <Link href="/login" className={`${btn.primary} flex-1 py-3.5`}>
+                      Sign in <IconArrowRight />
                     </Link>
                   ) : (
                     <a href={`#${slideId(n + 1)}`} onClick={(e) => go(e, n + 1)} className={`${btn.primary} flex-1 py-3.5`}>
@@ -76,7 +76,7 @@ export default function WelcomeTour() {
         })}
       </ol>
       <p className="text-center text-sm text-slate-500">
-        Already have an account? <Link href="/login" className="font-semibold text-indigo-600 dark:text-indigo-400">Sign in</Link>
+        Invited? <Link href="/register" className="font-semibold text-indigo-600 dark:text-indigo-400">Use your code</Link>
       </p>
     </section>
   );

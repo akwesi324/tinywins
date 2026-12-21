@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: { default: "TinyWins", template: "%s | TinyWins" },
   description: "A day planner built for ADHD: five tasks a day, reminders until they're done, and real progress you can see.",
   manifest: "/manifest.webmanifest",
-  authors: [{ name: "MaskedOps" }],
-  creator: "MaskedOps",
+  authors: [{ name: "Masked Group" }],
+  creator: "Masked Group",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
   appleWebApp: { capable: true, title: "TinyWins", statusBarStyle: "black" },
 };

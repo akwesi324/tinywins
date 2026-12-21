@@ -10,7 +10,7 @@ export default function RegisterPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-3xl font-extrabold tracking-tight">Create your account</h1>
-        <p className="mt-1 text-slate-500">Takes under a minute. Your plans sync across your devices.</p>
+        <p className="mt-1 text-slate-500">Sign-up is by invitation. Enter the code you were given.</p>
       </div>
       <div className={panel}>
         <RegisterForm />

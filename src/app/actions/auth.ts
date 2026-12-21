@@ -7,6 +7,7 @@ import { z } from "zod";
 import { SESSION_COOKIE, TimeoutError, adminClient, guestAccount, sessionClient, withTimeout } from "@/lib/appwrite";
 import { seedRewards, savePrefs } from "@/lib/data";
 import { DEFAULT_SETTINGS } from "@/lib/types.ts";
+import { SIGNUP_CLOSED, invited } from "@/lib/signup";
 import { siteUrl } from "@/lib/env";
 
 export type FormState = { error?: string; ok?: string } | undefined;
@@ -46,6 +47,7 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
 }
 
 export async function register(_: FormState, form: FormData): Promise<FormState> {
+  if (!invited(form.get("code"))) return { error: SIGNUP_CLOSED };
   const parsed = z
     .object({ display_name: z.string().trim().min(1, "What should we call you?").max(60), email, password, timezone })
     .safeParse({ display_name: form.get("display_name"), email: form.get("email"), password: form.get("password"), timezone: form.get("timezone") });

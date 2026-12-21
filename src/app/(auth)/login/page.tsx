@@ -18,7 +18,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       </div>
       <DemoLogin accounts={demoAccounts()} />
       <p className="text-center text-sm text-slate-500">
-        New here? <Link href="/register" className="font-semibold text-indigo-600 dark:text-indigo-400">Create an account</Link>
+        Invited? <Link href="/register" className="font-semibold text-indigo-600 dark:text-indigo-400">Use your code</Link>
       </p>
     </div>
   );

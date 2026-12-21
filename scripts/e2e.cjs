@@ -91,6 +91,7 @@ const check = (name, ok, detail = "") => results.push([ok ? "PASS" : "FAIL", nam
     const register = async (who) => {
       await cdp("Network.clearBrowserCookies");
       await go("/register");
+      await setVal("input[name=code]", process.env.SIGNUP_CODE || "");
       await setVal("input[name=display_name]", `E2E ${who}`);
       await setVal("input[name=email]", people[who].email);
       await setVal("input[name=password]", password);
@@ -139,12 +140,12 @@ const check = (name, ok, detail = "") => results.push([ok ? "PASS" : "FAIL", nam
       await sleep(900);
     }
     check("tour advances one card at a time to the last", (await shownCard()) === 6, `at card ${await shownCard()}`);
-    check("last card offers Get started", await ev("!!document.querySelector('#tour-6 a[href=\'/register\']')"));
-    for (let n = 0; n < 5 && (await ev("location.pathname")) !== "/register"; n++) {
-      await ev("document.querySelector('#tour-6 a[href=\'/register\']')?.click()");
-      await waitFor("location.pathname === '/register'", "Get started opens sign-up", 60).catch(() => {});
+    check("last card offers Sign in", await ev("!!document.querySelector('#tour-6 a[href=\'/login\']')"));
+    for (let n = 0; n < 5 && (await ev("location.pathname")) !== "/login"; n++) {
+      await ev("document.querySelector('#tour-6 a[href=\'/login\']')?.click()");
+      await waitFor("location.pathname === '/login'", "Sign in opens the sign-in page", 60).catch(() => {});
     }
-    await waitFor("location.pathname === '/register'", "Get started opens sign-up");
+    await waitFor("location.pathname === '/login'", "Sign in opens the sign-in page");
     check("Get started opens sign-up", true);
 
     await register("other");
