@@ -7,6 +7,7 @@ import Celebration from "@/components/Celebration";
 import ReminderEngine from "@/components/ReminderEngine";
 import { IconFocus, IconProgress, IconSettings, IconToday } from "@/components/icons";
 import { btn } from "@/lib/colors";
+import StartingGuide, { type GuideStep } from "@/components/StartingGuide";
 
 const NAV = [
   { href: "/", label: "Today", Icon: IconToday },
@@ -52,6 +53,20 @@ function Loading({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+/** Opens once the day has loaded, so the guide can point at what's really on screen. */
+function Guide() {
+  const { ready, name } = useStore();
+  if (!ready) return null;
+  const steps: GuideStep[] = [
+    { title: `Welcome${name ? `, ${name}` : ""}!`, body: "TinyWins keeps the day small: up to five tasks, reminders that keep going until each one is done, and a celebration for every win." },
+    { title: "Today", body: "Plan up to five tasks here. Break each one into tiny steps, and move anything unfinished to another day with one tap.", target: 'nav[aria-label="Main"] a[href="/"]' },
+    { title: "Focus", body: "Shows just the task you're on, its next small step, and a focus timer. It can start at two minutes if that's all you've got.", target: 'nav[aria-label="Main"] a[href="/now"]' },
+    { title: "Progress", body: "Points, streaks with a rest day built in, badges, and rewards you choose for yourself.", target: 'nav[aria-label="Main"] a[href="/wins"]' },
+    { title: "Settings", body: "Turn on reminders and notifications, set your focus timer and time zone, and open this guide again.", target: 'nav[aria-label="Main"] a[href="/settings"]' },
+  ];
+  return <StartingGuide id={`tinywins:${name}`} accent="#2563eb" steps={steps} />;
+}
+
 export default function AppShell({ children, footer }: { children: React.ReactNode; footer?: React.ReactNode }) {
   const path = usePathname();
   return (
@@ -80,6 +95,7 @@ export default function AppShell({ children, footer }: { children: React.ReactNo
       <ReminderEngine />
       <Celebration />
       <ErrorToast />
+      <Guide />
     </StoreProvider>
   );
 }
