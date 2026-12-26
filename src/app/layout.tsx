@@ -19,7 +19,7 @@ export const viewport: Viewport = { themeColor: "#0a1a3f", width: "device-width"
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="dark">
-      <body className={`${manrope.className} antialiased`}>{children}</body>
+      <body className={`${manrope.className} antialiased`}>{children}<script src="/masked-assistant.js" data-bot="tinywins" data-lift="72" data-off="/now" defer /></body>
     </html>
   );
 }
